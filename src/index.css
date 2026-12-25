@@ -1,14 +1,49 @@
-@import "tailwindcss";:root,[data-theme='alabaster'] {  --bg-canvas: #F7F7F5;  --bg-surface: #FFFFFF;  --bg-subtle: #F1F1EE;  --bg-control: #ECECE8;  --border-hairline: #E4E4E7;  --border-strong: #D4D4D8;  --text-primary: #18181B;  --text-secondary: #52525B;  --text-muted: #71717A;  --accent: #2C4259;  --accent-fg: #FFFFFF;  --btn-bg: #F4F4F5;  --btn-hover-bg: #18181B;  --btn-hover-fg: #FFFFFF;  --rim-highlight: rgba(255, 255, 255, 0.9);  --specular-color: rgba(44, 66, 89, 0.08);  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 10px 24px -12px rgba(24, 24, 27, 0.09);  --shadow-card-hover: 0 18px 34px -14px rgba(24, 24, 27, 0.16);}[data-theme='obsidian'] {  --bg-canvas: #0B0D10;  --bg-surface: #14171D;  --bg-subtle: #1B1F27;  --bg-control: #101318;  --border-hairline: #242933;  --border-strong: #373E4D;  --text-primary: #F4F4F6;  --text-secondary: #A1A7B3;  --text-muted: #78808F;  --accent: #E2E8F0;  --accent-fg: #0B0D10;  --btn-bg: #1B1F27;  --btn-hover-bg: #F4F4F6;  --btn-hover-fg: #0B0D10;  --rim-highlight: rgba(255, 255, 255, 0.14);  --specular-color: rgba(226, 232, 240, 0.09);  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 28px -12px rgba(0, 0, 0, 0.65);  --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.14) inset, 0 22px 42px -14px rgba(0, 0, 0, 0.85);}[data-theme='stone'] {  --bg-canvas: #F6F5F1;  --bg-surface: #FFFFFF;  --bg-subtle: #EFECE5;  --bg-control: #EAE6DD;  --border-hairline: #E2DDD3;  --border-strong: #CFC8BA;  --text-primary: #1C1917;  --text-secondary: #57534E;  --text-muted: #78716C;  --accent: #3F6251;  --accent-fg: #FFFFFF;  --btn-bg: #F6F5F1;  --btn-hover-bg: #3F6251;  --btn-hover-fg: #FFFFFF;  --rim-highlight: rgba(255, 255, 255, 0.9);
-
-/* ROUNDS dashboard refinement */
-:root{--rounds-ink:#13263a;--rounds-navy:#16364a;--rounds-teal:#2b776c;--rounds-orange:#d97845;--rounds-canvas:#f3f5f7}
-body{background:var(--rounds-canvas);color:var(--text-primary)}
-button{border-radius:10px;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
-button:hover{transform:translateY(-1px)}
-button:active{transform:translateY(0)}
-[class*="rounded-"]{border-radius:14px}
-[class*="shadow"]{box-shadow:0 12px 30px rgba(20,42,58,.08)}
-input,select,textarea{border-radius:10px;border:1px solid var(--border-hairline);background:var(--bg-surface)}
-input:focus,select:focus,textarea:focus{outline:3px solid rgba(217,120,69,.18);border-color:var(--rounds-orange)}
-h1,h2,h3{letter-spacing:-.035em}
-@media(max-width:768px){body{font-size:15px}[class*="grid-cols-"]{grid-template-columns:1fr!important}.overflow-x-auto{scrollbar-width:thin}}
+@import "tailwindcss";
+:root,[data-theme='alabaster']{--bg-canvas:#eff3f7;--bg-surface:#fff;--bg-subtle:#f3f6fa;--bg-control:#e8eef5;--border-hairline:#dce5ef;--border-strong:#a7bbcf;--text-primary:#192f45;--text-secondary:#4d657c;--text-muted:#667d92;--accent:#236d81;--accent-fg:#fff;--btn-bg:#edf4f7;--btn-hover-bg:#236d81;--btn-hover-fg:#fff;--rim-highlight:#ffffffaa;--specular-color:#236d8106;--shadow-card:0 5px 22px #173c5c08;--shadow-card-hover:0 14px 32px #173c5c16}
+[data-theme='obsidian']{--bg-canvas:#0e1925;--bg-surface:#172737;--bg-subtle:#1e3144;--bg-control:#223b50;--border-hairline:#30485e;--border-strong:#52738d;--text-primary:#edf5fc;--text-secondary:#b5c9da;--text-muted:#95aec2;--accent:#7cc7cc;--accent-fg:#102a37;--btn-bg:#20394c;--btn-hover-bg:#7cc7cc;--btn-hover-fg:#102a37;--rim-highlight:#ffffff18;--specular-color:#7cc7cc08;--shadow-card:0 5px 22px #0002;--shadow-card-hover:0 14px 32px #0004}
+[data-theme='stone']{--bg-canvas:#edf3ef;--bg-surface:#fff;--bg-subtle:#f1f6f2;--bg-control:#e1ece5;--border-hairline:#d3e1d8;--border-strong:#a0bca9;--text-primary:#203e31;--text-secondary:#506c5b;--text-muted:#688373;--accent:#34705a;--accent-fg:#fff;--btn-bg:#e9f2ed;--btn-hover-bg:#34705a;--btn-hover-fg:#fff;--rim-highlight:#ffffffaa;--specular-color:#34705a08;--shadow-card:0 5px 22px #203e3108;--shadow-card-hover:0 14px 32px #203e3116}
+@layer base{html{font-family:'Plus Jakarta Sans','Prompt',system-ui,sans-serif;font-size:16px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}body{margin:0;background:var(--bg-canvas);color:var(--text-primary)}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e99a63;outline-offset:3px}h1,h2,h3,h4{text-wrap:balance}button,input,textarea,select{font:inherit}}
+/* Study dashboard shell */
+#root>div>header{position:fixed;inset:0 auto 0 0;width:264px;z-index:30;background:#122d42;border:0;color:#e8f2fa;overflow-y:auto}
+#root>div>header>div{padding:38px 24px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:32px;min-height:100vh}
+#root>div>header h1{font-size:29px!important;line-height:1.3;letter-spacing:-1px;color:#fff!important;margin:18px 0 14px}
+#root>div>header p:first-child{font-size:11px;line-height:1.8;letter-spacing:1.6px;text-transform:uppercase;color:#89b7c9!important}
+#root>div>header p:last-child{color:#aec4d5!important;font-size:14px;line-height:1.9}
+#root>div>header>div>div:last-child{display:flex;flex-direction:column;align-items:stretch;gap:28px}
+#root>div>header nav{display:grid;grid-template-columns:1fr;gap:7px;background:transparent;border:0;padding:0}
+#root>div>header nav button{padding:13px 18px;text-align:left;font-size:15px;color:#c6d9e7;border-radius:10px}
+#root>div>header nav button:hover{background:#254b63}
+#root>div>header nav button>span:first-child:not(:last-child){background:#367e91!important}
+#root>div>header nav button:has(>span:nth-child(2)){color:white}
+#root>div>header>div>div:last-child>button{background:#24475d;color:#d8e8f4;border-color:#41647a;justify-content:center;font-size:13px;padding:11px}
+#root main{max-width:1500px;margin:0 0 0 264px;padding:38px 40px 70px}
+#root main::before{content:'My study workspace';display:block;font-size:30px;font-weight:750;letter-spacing:-.8px;margin:0 0 24px;color:var(--text-primary)}
+#root main>div:first-child{margin-bottom:26px;gap:14px}
+#root main>div:first-child>div:first-child{min-height:52px;border-radius:12px;box-shadow:none}
+#root main input[aria-label='ค้นหาบทเรียน']{font-size:15px;min-height:48px}
+#root main [role='group'][aria-label='เลือกโทนสี']{background:var(--bg-surface);padding:6px;border-radius:12px}
+#root main>div:nth-child(2){border-left:3px solid var(--accent);border-radius:14px;margin-bottom:24px}
+#root main>div:nth-child(2)>div{box-shadow:none;border-radius:14px}
+#root main .space-y-6>section,#root main .space-y-6>div{border-radius:18px;box-shadow:var(--shadow-card);overflow:hidden}
+#root main .space-y-6>section>button:first-child,#root main .space-y-6>div>button:first-child{padding:22px 24px;font-size:15px}
+#root main .space-y-6>section:has(h4)>button:first-child{background:var(--accent);color:var(--accent-fg)}
+#root main .space-y-6>section:has(h4)>button:first-child *{color:inherit}
+#root main h2{font-size:19px;line-height:1.5;letter-spacing:-.35px}
+#root main h4{font-size:16px!important;line-height:1.6;letter-spacing:-.2px}
+#root main button,#root main a{transition:background-color .16s,border-color .16s,color .16s}
+#root main button:not([aria-label]){font-size:max(.875rem,1em)}
+#root main .perspective-scene{perspective:none}
+#root main .preserve-3d{transform:none!important;transform-style:flat}
+#root main .depth-layer-sm,#root main .depth-layer-md{transform:none}
+#root main .grid:has(h4){gap:18px}
+#root main .grid:has(h4)>div{border-radius:14px;box-shadow:none;border-color:var(--border-hairline)}
+#root main .grid:has(h4)>div:hover{border-color:var(--accent);box-shadow:var(--shadow-card-hover)}
+#root main .grid:has(h4)>div h4+*{line-height:1.75}
+#root main button[title*='สถานะ']{border-radius:6px}
+#root main select{padding-right:24px}
+#root main .text-xs{font-size:.8rem;line-height:1.7}
+#root main .text-sm{font-size:.92rem;line-height:1.75}
+@media(min-width:1500px){#root main{padding-left:60px;padding-right:60px}}
+@media(max-width:1100px) and (min-width:801px){#root>div>header{width:220px}#root>div>header>div{padding:30px 20px}#root main{margin-left:220px;padding:30px 24px}#root main .grid:has(h4){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){#root>div>header{position:relative;width:auto;inset:auto;overflow:visible}#root>div>header>div{min-height:0;padding:25px 20px;gap:20px}#root>div>header h1{font-size:27px!important;margin:8px 0}#root>div>header p:first-child{font-size:10px}#root>div>header>div>div:last-child{gap:14px}#root>div>header nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}#root>div>header nav button{padding:10px 4px;text-align:center;font-size:13px}#root>div>header>div>div:last-child>button{align-self:flex-start}#root main{margin:0;padding:24px 16px 50px}#root main::before{font-size:24px;margin-bottom:20px}#root main .grid:has(h4){grid-template-columns:1fr}#root main [role='group'][aria-label='เลือกโทนสี']{align-self:stretch;justify-content:space-around}#root main .space-y-6>section>button:first-child,#root main .space-y-6>div>button:first-child{padding:18px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
