@@ -750,7 +750,10 @@ export default function App() {
 
       {/* Main Content */}
       <main className="mx-auto mt-8 max-w-6xl px-4 sm:px-6">
-        {/* Workspace Toolbar: Search + Minimal Palette Switcher */}
+        <section aria-label="ภาพรวมการเรียน" className="study-overview" style={{marginBottom:28}}>
+<div style={{background:'linear-gradient(120deg,#163d52,#246d7d)',color:'white',borderRadius:20,padding:'30px',marginBottom:20}}><p style={{color:'#aad6dd',fontSize:13,marginBottom:10}}>พร้อมสำหรับการเรียนวันนี้</p><h2 style={{fontSize:30,color:'white',marginBottom:12}}>เรียนให้เข้าใจ ทบทวนให้จำได้</h2><p style={{color:'#d1e6ee',lineHeight:1.8,marginBottom:22}}>เลือกวิชา ติดตามบทเรียน และฝึก Active Recall ในพื้นที่เดียว</p><div style={{display:'flex',flexWrap:'wrap',gap:10}}><button type="button" onClick={() => document.getElementById('lecture-workspace')?.scrollIntoView({behavior:'smooth'})} style={{background:'#f3b27c',color:'#173548',padding:'11px 20px',borderRadius:9,fontWeight:700}}>เปิดคลังบทเรียน</button><button type="button" onClick={() => document.getElementById('practice-workspace')?.scrollIntoView({behavior:'smooth'})} style={{border:'1px solid #74a9b8',padding:'11px 20px',borderRadius:9}}>ฝึกข้อสอบ / Flashcard</button></div></div>
+<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(155px,1fr))',gap:12}}>{activeSubjects.map(subject => {const total=subject.lectures.length;const done=subject.lectures.filter(item=>getEntry(item.id).status!=='unwatched').length;return <button key={subject.id} type="button" onClick={()=>{setActiveSubject(subject.id);setMcqFilter('all');document.getElementById('lecture-workspace')?.scrollIntoView({behavior:'smooth'});}} style={{textAlign:'left',padding:18,borderRadius:14,background:'var(--bg-surface)',border:currentSubject?.id===subject.id?'2px solid var(--accent)':'1px solid var(--border-hairline)'}}><span style={{display:'block',fontSize:15,fontWeight:700,marginBottom:12}}>{subject.name}</span><strong style={{fontSize:25}}>{done}<span style={{fontSize:14,fontWeight:400,color:'var(--text-muted)'}}> / {total} บท</span></strong><div style={{height:5,background:'var(--bg-control)',borderRadius:5,marginTop:12,overflow:'hidden'}}><div style={{height:'100%',background:'var(--accent)',width:(total?done/total*100:0)+'%'}} /></div><span style={{fontSize:12,color:'var(--text-muted)',display:'block',marginTop:8}}>ดูจบหรือทบทวนแล้ว</span></button>})}</div></section>
+{/* Workspace Toolbar: Search + Minimal Palette Switcher */}
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           {activeSubjects.length > 0 ? (
             <div className="relative flex flex-1 items-center rounded-xl border border-(--border-hairline) bg-(--bg-surface) px-4 py-1 shadow-(--shadow-card) transition-[border-color,box-shadow] focus-within:border-(--border-strong)">
@@ -809,7 +812,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* Google Sheets Workspace Sync */}
+        <div id="lecture-workspace" style={{scrollMarginTop:20}} />{/* Google Sheets Workspace Sync */}
         <div className="mb-6">
           <GoogleSheetsPanel
             builtInLectures={builtInLectures}
@@ -1287,7 +1290,7 @@ export default function App() {
               )}
 
               {/* Upgraded MCQ Practice, Active Recall & Lab/OSPE Image Recall Hub */}
-              <PracticeHub
+              <div id="practice-workspace" style={{scrollMarginTop:20}} /><PracticeHub
                 activeSubjects={activeSubjects}
                 syncedQuizQuestions={syncedQuizQuestions}
                 syncedOspeCards={syncedOspeCards}
